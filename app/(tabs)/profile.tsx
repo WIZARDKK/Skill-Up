@@ -1,10 +1,10 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Switch, Alert } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useAppDispatch, useAppSelector } from '../../hooks/redux';
-import { logout } from '../../store/slices/authSlice';
-import { useTheme } from '../../hooks/useTheme';
 import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React from 'react';
+import { Alert, ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux';
+import { useTheme } from '../../hooks/useTheme';
+import { logout } from '../../store/slices/authSlice';
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -40,7 +40,7 @@ export default function ProfileScreen() {
       } shadow-sm mx-1`}
     >
       <View className="items-center">
-        <Feather name={icon as any} size={24} color={isDarkMode ? '#60A5FA' : '#3B82F6'} />
+        <Feather name={icon as any} size={24} color={isDarkMode ? '#FB923C' : '#F97316'} />
         <Text className={`text-2xl font-bold mt-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
           {value}
         </Text>
@@ -75,7 +75,7 @@ export default function ProfileScreen() {
         <View className={`w-10 h-10 rounded-full items-center justify-center ${
           isDarkMode ? 'bg-gray-700' : 'bg-gray-100'
         }`}>
-          <Feather name={icon as any} size={20} color={isDarkMode ? '#60A5FA' : '#3B82F6'} />
+          <Feather name={icon as any} size={20} color={isDarkMode ? '#FB923C' : '#F97316'} />
         </View>
         <Text className={`ml-3 text-base font-medium ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
           {label}
@@ -94,7 +94,7 @@ export default function ProfileScreen() {
       <View className="p-6">
         {/* Profile Header */}
         <View className="items-center mb-6">
-          <View className="w-24 h-24 rounded-full bg-blue-600 items-center justify-center mb-4">
+          <View className="w-24 h-24 rounded-full bg-orange-600 items-center justify-center mb-4">
             <Text className="text-white text-3xl font-bold">
               {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
             </Text>
@@ -129,7 +129,7 @@ export default function ProfileScreen() {
             <Switch
               value={isDarkMode}
               onValueChange={toggleTheme}
-              trackColor={{ false: '#D1D5DB', true: '#3B82F6' }}
+              trackColor={{ false: '#D1D5DB', true: '#F97316' }}
               thumbColor={isDarkMode ? '#FFFFFF' : '#F3F4F6'}
             />
           }

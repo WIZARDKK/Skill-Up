@@ -1,19 +1,19 @@
+import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
-  View,
-  Text,
-  FlatList,
-  RefreshControl,
-  ActivityIndicator,
-  TouchableOpacity,
+    ActivityIndicator,
+    FlatList,
+    RefreshControl,
+    Text,
+    TouchableOpacity,
+    View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useAppDispatch, useAppSelector } from '../../hooks/redux';
-import { fetchCourses } from '../../store/slices/coursesSlice';
-import { toggleFavourite, saveFavourites } from '../../store/slices/favouritesSlice';
 import { CourseCard } from '../../components/course/CourseCard';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { useTheme } from '../../hooks/useTheme';
-import { Feather } from '@expo/vector-icons';
+import { fetchCourses } from '../../store/slices/coursesSlice';
+import { saveFavourites, toggleFavourite } from '../../store/slices/favouritesSlice';
 import { Course } from '../../types';
 
 export default function HomeScreen() {
@@ -56,7 +56,7 @@ export default function HomeScreen() {
           isDarkMode ? 'bg-gray-900' : 'bg-gray-50'
         }`}
       >
-        <ActivityIndicator size="large" color="#3B82F6" />
+        <ActivityIndicator size="large" color="#F97316" />
         <Text className={`mt-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
           Loading courses...
         </Text>
@@ -80,7 +80,7 @@ export default function HomeScreen() {
         </Text>
         <TouchableOpacity
           onPress={() => dispatch(fetchCourses())}
-          className="mt-6 bg-blue-600 px-6 py-3 rounded-lg"
+          className="mt-6 bg-orange-600 px-6 py-3 rounded-lg"
         >
           <Text className="text-white font-semibold">Try Again</Text>
         </TouchableOpacity>
@@ -106,7 +106,7 @@ export default function HomeScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#3B82F6"
+            tintColor="#F97316"
           />
         }
         ListHeaderComponent={

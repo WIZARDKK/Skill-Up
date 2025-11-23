@@ -1,7 +1,7 @@
-import "../global.css";
-import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
-import { View, ActivityIndicator } from 'react-native';
+import { useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import "../global.css";
 import { useAppSelector } from '../hooks/redux';
 
 export default function Index() {
@@ -25,7 +25,7 @@ export default function Index() {
 
   return (
     <View className="flex-1 items-center justify-center bg-gray-50 dark:bg-gray-900">
-      <ActivityIndicator size="large" color="#3B82F6" />
+      <ActivityIndicator size="large" color="#F97316" />
     </View>
   );
 }
