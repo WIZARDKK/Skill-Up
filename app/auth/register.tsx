@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, KeyboardAvoidingView, Platform, Alert, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
-import { useAppDispatch, useAppSelector } from '../../hooks/redux';
-import { register, clearError, login } from '../../store/slices/authSlice';
-import { Input } from '../../components/ui/Input';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../components/ui/Button';
-import { registerSchema } from '../../utils/validation';
+import { Input } from '../../components/ui/Input';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { useTheme } from '../../hooks/useTheme';
+import { clearError, register } from '../../store/slices/authSlice';
 import { RegisterCredentials } from '../../types';
+import { registerSchema } from '../../utils/validation';
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -85,7 +85,7 @@ export default function RegisterScreen() {
             >
               <Feather name="arrow-left" size={20} color={isDarkMode ? '#9CA3AF' : '#4B5563'} />
             </TouchableOpacity>
-            <View className="w-16 h-16 rounded-2xl bg-blue-600 items-center justify-center mb-6">
+            <View className="w-16 h-16 rounded-2xl bg-orange-600 items-center justify-center mb-6">
               <Feather name="user-plus" size={32} color="white" />
             </View>
             <Text className={`text-3xl font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -189,7 +189,7 @@ export default function RegisterScreen() {
           >
             <Text className={`text-center ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               Already have an account?{' '}
-              <Text className="text-blue-600 font-semibold">Sign In</Text>
+              <Text className="text-orange-600 font-semibold">Sign In</Text>
             </Text>
           </TouchableOpacity>
         </ScrollView>

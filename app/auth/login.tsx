@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, KeyboardAvoidingView, Platform, Alert, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
-import { useAppDispatch, useAppSelector } from '../../hooks/redux';
-import { login, clearError } from '../../store/slices/authSlice';
-import { Input } from '../../components/ui/Input';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../components/ui/Button';
-import { loginSchema } from '../../utils/validation';
+import { Input } from '../../components/ui/Input';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { useTheme } from '../../hooks/useTheme';
+import { clearError, login } from '../../store/slices/authSlice';
 import { LoginCredentials } from '../../types';
+import { loginSchema } from '../../utils/validation';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -76,7 +76,7 @@ export default function LoginScreen() {
         >
           {/* Header Section */}
           <View className="pt-8 pb-6">
-            <View className="w-16 h-16 rounded-2xl bg-blue-600 items-center justify-center mb-6">
+            <View className="w-16 h-16 rounded-2xl bg-orange-600 items-center justify-center mb-6">
               <Feather name="book-open" size={32} color="white" />
             </View>
             <Text className={`text-3xl font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -89,19 +89,19 @@ export default function LoginScreen() {
 
           {/* Demo Credentials Card */}
           <View className="mb-8 p-4 rounded-xl border" style={{
-            backgroundColor: isDarkMode ? '#1E3A8A20' : '#DBEAFE',
-            borderColor: isDarkMode ? '#1E40AF' : '#93C5FD'
+            backgroundColor: isDarkMode ? '#7C2D1220' : '#FFEDD5',
+            borderColor: isDarkMode ? '#9A3412' : '#FED7AA'
           }}>
             <View className="flex-row items-center mb-2">
-              <Feather name="info" size={16} color={isDarkMode ? '#60A5FA' : '#2563EB'} />
-              <Text className={`ml-2 font-semibold ${isDarkMode ? 'text-blue-400' : 'text-blue-700'}`}>
+              <Feather name="info" size={16} color={isDarkMode ? '#FB923C' : '#EA580C'} />
+              <Text className={`ml-2 font-semibold ${isDarkMode ? 'text-orange-400' : 'text-orange-700'}`}>
                 Demo Account
               </Text>
             </View>
-            <Text className={`text-sm ${isDarkMode ? 'text-blue-300' : 'text-blue-600'}`}>
+            <Text className={`text-sm ${isDarkMode ? 'text-orange-300' : 'text-orange-600'}`}>
               Username: <Text className="font-mono font-semibold">emilys</Text>
             </Text>
-            <Text className={`text-sm ${isDarkMode ? 'text-blue-300' : 'text-blue-600'}`}>
+            <Text className={`text-sm ${isDarkMode ? 'text-orange-300' : 'text-orange-600'}`}>
               Password: <Text className="font-mono font-semibold">emilyspass</Text>
             </Text>
           </View>
@@ -152,7 +152,7 @@ export default function LoginScreen() {
           >
             <Text className={`text-center ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               Don't have an account?{' '}
-              <Text className="text-blue-600 font-semibold">Sign Up</Text>
+              <Text className="text-orange-600 font-semibold">Sign Up</Text>
             </Text>
           </TouchableOpacity>
         </ScrollView>

@@ -1,8 +1,8 @@
-import React from 'react';
-import { TouchableOpacity, View, Text, Image } from 'react-native';
-import { Course } from '../../types';
-import { useTheme } from '../../hooks/useTheme';
 import { Feather } from '@expo/vector-icons';
+import React from 'react';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '../../hooks/useTheme';
+import { Course } from '../../types';
 
 interface CourseCardProps {
   course: Course;
@@ -71,7 +71,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
       {/* Course Info */}
       <View className="p-4">
         {/* Category */}
-        <Text className={`text-xs font-medium mb-1 ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>
+        <Text className={`text-xs font-medium mb-1 ${isDarkMode ? 'text-orange-400' : 'text-orange-600'}`}>
           {course.category.toUpperCase()}
         </Text>
 

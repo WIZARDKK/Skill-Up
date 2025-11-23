@@ -1,9 +1,9 @@
-import React from 'react';
-import { Tabs } from 'expo-router';
-import { Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { useTheme } from '../../hooks/useTheme';
+import { Tabs } from 'expo-router';
+import React from 'react';
+import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '../../hooks/useTheme';
 
 export default function TabsLayout() {
   const { isDarkMode } = useTheme();
@@ -13,7 +13,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: true,
-        tabBarActiveTintColor: '#3B82F6',
+        tabBarActiveTintColor: '#F97316',
         tabBarInactiveTintColor: isDarkMode ? '#9CA3AF' : '#6B7280',
         tabBarStyle: {
           backgroundColor: isDarkMode ? '#1F2937' : '#FFFFFF',

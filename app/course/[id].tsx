@@ -1,19 +1,19 @@
+import { Feather } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
-  View,
-  Text,
-  ScrollView,
-  Image,
-  TouchableOpacity,
-  ActivityIndicator,
-  Alert,
+    ActivityIndicator,
+    Alert,
+    Image,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Feather } from '@expo/vector-icons';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux';
-import { toggleFavourite, saveFavourites } from '../../store/slices/favouritesSlice';
 import { useTheme } from '../../hooks/useTheme';
+import { saveFavourites, toggleFavourite } from '../../store/slices/favouritesSlice';
 import { Course } from '../../types';
 
 export default function CourseDetailsScreen() {
@@ -63,7 +63,7 @@ export default function CourseDetailsScreen() {
     return (
       <SafeAreaView className={`flex-1 ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`} edges={['top']}>
         <View className="flex-1 justify-center items-center">
-          <ActivityIndicator size="large" color="#3B82F6" />
+          <ActivityIndicator size="large" color="#F97316" />
         </View>
       </SafeAreaView>
     );
@@ -79,7 +79,7 @@ export default function CourseDetailsScreen() {
           </Text>
           <TouchableOpacity
             onPress={() => router.back()}
-            className="mt-6 bg-blue-600 px-6 py-3 rounded-lg"
+            className="mt-6 bg-orange-600 px-6 py-3 rounded-lg"
           >
             <Text className="text-white font-semibold">Go Back</Text>
           </TouchableOpacity>
@@ -147,7 +147,7 @@ export default function CourseDetailsScreen() {
         {/* Course Content */}
         <View className="p-6">
           {/* Category */}
-          <Text className={`text-sm font-semibold mb-2 ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>
+          <Text className={`text-sm font-semibold mb-2 ${isDarkMode ? 'text-orange-400' : 'text-orange-600'}`}>
             {course.category}
           </Text>
 
@@ -159,7 +159,7 @@ export default function CourseDetailsScreen() {
           {/* Instructor & Rating */}
           <View className="flex-row items-center justify-between mb-6">
             <View className="flex-row items-center">
-              <View className="w-10 h-10 rounded-full bg-blue-600 items-center justify-center mr-3">
+              <View className="w-10 h-10 rounded-full bg-orange-600 items-center justify-center mr-3">
                 <Feather name="user" size={20} color="white" />
               </View>
               <View>
@@ -186,7 +186,7 @@ export default function CourseDetailsScreen() {
           {/* Course Stats */}
           <View className={`flex-row justify-between mb-6 p-4 rounded-xl ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
             <View className="items-center flex-1">
-              <Feather name="clock" size={20} color={isDarkMode ? '#60A5FA' : '#3B82F6'} />
+              <Feather name="clock" size={20} color={isDarkMode ? '#FB923C' : '#F97316'} />
               <Text className={`text-xs mt-1 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                 Duration
               </Text>
@@ -198,7 +198,7 @@ export default function CourseDetailsScreen() {
             <View className={`w-px ${isDarkMode ? 'bg-gray-700' : 'bg-gray-300'}`} />
 
             <View className="items-center flex-1">
-              <Feather name="bar-chart-2" size={20} color={isDarkMode ? '#60A5FA' : '#3B82F6'} />
+              <Feather name="bar-chart-2" size={20} color={isDarkMode ? '#FB923C' : '#F97316'} />
               <Text className={`text-xs mt-1 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                 Level
               </Text>
@@ -210,7 +210,7 @@ export default function CourseDetailsScreen() {
             <View className={`w-px ${isDarkMode ? 'bg-gray-700' : 'bg-gray-300'}`} />
 
             <View className="items-center flex-1">
-              <Feather name="users" size={20} color={isDarkMode ? '#60A5FA' : '#3B82F6'} />
+              <Feather name="users" size={20} color={isDarkMode ? '#FB923C' : '#F97316'} />
               <Text className={`text-xs mt-1 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                 Students
               </Text>
@@ -322,7 +322,7 @@ export default function CourseDetailsScreen() {
           </View>
           <TouchableOpacity
             onPress={handleEnroll}
-            className="bg-blue-600 px-8 py-4 rounded-xl flex-row items-center"
+            className="bg-orange-600 px-8 py-4 rounded-xl flex-row items-center"
           >
             <Feather name="book-open" size={20} color="white" />
             <Text className="text-white font-bold text-lg ml-2">Enroll Now</Text>

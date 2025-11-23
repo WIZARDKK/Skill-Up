@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, Text, ActivityIndicator, TouchableOpacityProps } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, TouchableOpacityProps } from 'react-native';
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
@@ -23,19 +23,19 @@ export const Button: React.FC<ButtonProps> = ({
 
     switch (variant) {
       case 'primary':
-        return `${base} bg-blue-600`;
+        return `${base} bg-orange-600`;
       case 'secondary':
         return `${base} bg-gray-600`;
       case 'outline':
-        return `${base} border-2 border-blue-600 bg-transparent`;
+        return `${base} border-2 border-orange-600 bg-transparent`;
       default:
-        return `${base} bg-blue-600`;
+        return `${base} bg-orange-600`;
     }
   };
 
   const getTextStyles = () => {
     if (variant === 'outline') {
-      return 'text-blue-600 font-semibold text-base';
+      return 'text-orange-600 font-semibold text-base';
     }
     return 'text-white font-semibold text-base';
   };
